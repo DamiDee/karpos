@@ -1,0 +1,98 @@
+/* public/css/admin-dashboard.css */
+
+:root {
+    --sidebar-width: 250px;
+    --primary-grain: #4a67ff; /* Example primary color from image */
+    --text-muted-grain: #6c757d;
+}
+
+body {
+    font-family: 'Figtree', sans-serif; /* Using your project's font */
+    background-color: #f8f9fa; /* Light background */
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: var(--sidebar-width);
+    z-index: 1030; /* Above regular content but below modals */
+    box-shadow: 0 .125rem .25rem rgba(0,0,0,.075)!important; /* Subtle shadow */
+    border-right: 1px solid rgba(0,0,0,.05); /* Slight border for separation */
+}
+
+.sidebar .nav-link {
+    color: var(--text-muted-grain);
+    padding: 0.75rem 1rem;
+    border-radius: 0.375rem; /* Match card/button rounded corners */
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(0,0,0,.05);
+    color: #333;
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--primary-grain);
+    color: #fff;
+    font-weight: 500;
+}
+
+.sidebar .nav-link.active i {
+    color: #fff;
+}
+
+/* Specific styling for nested dropdowns in sidebar */
+.sidebar .nav-item .collapse .nav-link {
+    padding-left: 2.5rem; /* Indent sub-items */
+}
+
+/* Main Content Adjustment */
+.main-content {
+    margin-left: var(--sidebar-width); /* Push content right to clear sidebar */
+    transition: margin-left 0.3s ease; /* Smooth transition for potential sidebar toggle */
+}
+
+/* Navbar specific styling */
+.navbar {
+    border-bottom: 1px solid rgba(0,0,0,.05);
+}
+
+/* Card Styling for Dashboard Metrics */
+.card {
+    border: none; /* Remove default Bootstrap card border */
+    border-radius: 0.75rem; /* More rounded corners */
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,.075)!important; /* Stronger shadow for cards */
+    transition: transform 0.2s ease-in-out; /* Slight hover effect */
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card-title.small {
+    font-size: 0.8rem; /* Smaller text for card titles */
+    letter-spacing: 0.05em; /* Spacing out letters */
+    font-weight: 600;
+}
+
+.display-4.fw-bold {
+    font-size: 2.5rem; /* Adjust font size for large numbers */
+}
+
+/* Responsive adjustments for sidebar */
+@media (max-width: 991.98px) { /* Bootstrap's 'lg' breakpoint */
+    .sidebar {
+        position: fixed; /* Keep fixed even on small screens */
+        left: -250px; /* Hide by default */
+        transition: left 0.3s ease;
+    }
+
+    .main-content {
+        margin-left: 0; /* No margin on small screens */
+    }
+
+    /* Show sidebar when offcanvas is active */
+    .offcanvas.show {
+        left: 0;
+    }
+}
